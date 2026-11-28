@@ -323,6 +323,16 @@
   }
 
   function selectTab(tabName) {
+    if (vitalsScreen.classList.contains('active')) {
+      persistCurrentVitalRecord();
+      vitalsScreen.classList.remove('active');
+      vitalsScreen.setAttribute('aria-hidden', 'true');
+    }
+    if (patientSummaryScreen.classList.contains('active')) {
+      patientSummaryScreen.classList.remove('active');
+      patientSummaryScreen.setAttribute('aria-hidden', 'true');
+    }
+    document.body.removeAttribute('data-vitals-open');
     document.querySelectorAll('.tab-section').forEach(function (sec) { sec.classList.toggle('active', sec.getAttribute('data-tab') === tabName); });
     document.querySelectorAll('.nav-item').forEach(function (btn) {
       const isActive = btn.getAttribute('data-nav') === tabName;
